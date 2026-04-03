@@ -1,20 +1,45 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAccount, useConnect, useDisconnect } from "wagmi";
 import { injected } from "wagmi/connectors";
 import { CreateAgreement } from "./components/CreateAgreement";
 import { ViewAgreement } from "./components/ViewAgreement";
+import { MyAgreements } from "./components/MyAgreements";
+
+type Tab = "create" | "view" | "my";
 
 function App() {
   const { address, isConnected, chain } = useAccount();
   const { connect } = useConnect();
   const { disconnect } = useDisconnect();
-  const [tab, setTab] = useState<"create" | "view">("create");
+  const [tab, setTab] = useState<Tab>("create");
+
+  // Deep link: if URL has ?agreement=0x..., open View tab with that address
+  const [deepLinkAddress, setDeepLinkAddress] = useState("");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const addr = params.get("agreement");
+    if (addr) {
+      setDeepLinkAddress(addr);
+      setTab("view");
+    }
+  }, []);
+
+  const handleViewAgreement = (addr: string) => {
+    setDeepLinkAddress(addr);
+    setTab("view");
+    window.history.replaceState(null, "", `?agreement=${addr}`);
+  };
 
   if (!isConnected) {
     return (
       <div className="connect-section">
         <h1>Handshake</h1>
         <p className="subtitle">Conditional payments on Ethereum</p>
+        <p className="subtitle" style={{ fontSize: "0.85rem", maxWidth: "480px", margin: "0 auto 2rem" }}>
+          Create payment agreements that enforce themselves. Deposit funds into escrow,
+          and they release automatically when a verifiable condition is met.
+        </p>
         <button
           className="btn-connect"
           onClick={() => connect({ connector: injected() })}
@@ -44,18 +69,25 @@ function App() {
           className={`tab ${tab === "create" ? "active" : ""}`}
           onClick={() => setTab("create")}
         >
-          Create Agreement
+          Create
+        </button>
+        <button
+          className={`tab ${tab === "my" ? "active" : ""}`}
+          onClick={() => setTab("my")}
+        >
+          My Agreements
         </button>
         <button
           className={`tab ${tab === "view" ? "active" : ""}`}
           onClick={() => setTab("view")}
         >
-          View Agreement
+          Look Up
         </button>
       </div>
 
-      {tab === "create" && <CreateAgreement />}
-      {tab === "view" && <ViewAgreement />}
+      {tab === "create" && <CreateAgreement onCreated={handleViewAgreement} />}
+      {tab === "my" && <MyAgreements onSelect={handleViewAgreement} />}
+      {tab === "view" && <ViewAgreement initialAddress={deepLinkAddress} />}
     </div>
   );
 }

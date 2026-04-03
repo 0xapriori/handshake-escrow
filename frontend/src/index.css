@@ -282,3 +282,96 @@ button:disabled {
   text-align: center;
   padding: 2rem;
 }
+
+.help-text {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+  line-height: 1.4;
+}
+
+.btn-copy {
+  display: inline-block;
+  padding: 0.15rem 0.4rem;
+  margin-left: 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.btn-copy:hover {
+  border-color: var(--accent);
+  background: rgba(91, 91, 240, 0.1);
+}
+
+.etherscan-link {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.etherscan-link:hover {
+  color: var(--accent);
+}
+
+.you-badge {
+  display: inline-block;
+  padding: 0.1rem 0.35rem;
+  margin-left: 0.4rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--success);
+  background: rgba(52, 211, 153, 0.15);
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  margin-right: 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-input);
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
+}
+
+.agreement-address {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+.agreement-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.agreement-meta .separator {
+  margin: 0 0.4rem;
+  opacity: 0.4;
+}
+
+.agreement-row:hover {
+  border-color: var(--border-focus);
+}
+
+.tx-hash a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.tx-hash a:hover {
+  text-decoration: underline;
+}

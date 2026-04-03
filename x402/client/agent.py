@@ -91,8 +91,8 @@ def run_agent(server_url: str, rpc_url: str, private_key: str):
             "value": amount,
             "nonce": w3.eth.get_transaction_count(account.address),
             "gas": 21_000,
-            "maxFeePerGas": w3.eth.gas_price * 2,
             "maxPriorityFeePerGas": w3.to_wei(1, "gwei"),
+            "maxFeePerGas": max(w3.eth.gas_price * 2, w3.to_wei(2, "gwei")),
             "chainId": w3.eth.chain_id,
         }
     else:
@@ -103,8 +103,8 @@ def run_agent(server_url: str, rpc_url: str, private_key: str):
             "from": account.address,
             "nonce": w3.eth.get_transaction_count(account.address),
             "gas": 100_000,
-            "maxFeePerGas": w3.eth.gas_price * 2,
             "maxPriorityFeePerGas": w3.to_wei(1, "gwei"),
+            "maxFeePerGas": max(w3.eth.gas_price * 2, w3.to_wei(2, "gwei")),
         })
 
     signed = account.sign_transaction(tx)

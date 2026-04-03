@@ -168,8 +168,9 @@ npm run dev
 Open http://localhost:5173 in your browser and connect MetaMask. Make sure MetaMask is set to Sepolia testnet.
 
 The frontend lets you:
-- **Create Agreement**: Set payee, oracle, token, amount, condition URL, and deadline
-- **View Agreement**: Look up any agreement by address, see its status, fund it, or approve release/refund
+- **Create**: Set payee, oracle, token, amount, condition URL, and deadline. After deployment, the app shows the contract address and a shareable link.
+- **My Agreements**: See all agreements where you're the payer or payee. Sorted by status (active first). Click any agreement to view details.
+- **Look Up**: Paste any agreement address to view its full state, fund it, approve release/refund, or claim timeout. Shareable via URL (`?agreement=0x...`).
 
 ## Running the Oracle
 
